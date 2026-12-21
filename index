@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111111" />
+  <title>Clicky — Quick App Demo</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root { --bg:#f7f7f8; --card:#fff; --text:#111; --muted:#5f6368; --accent:#ec4899; --border:#e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; }
+    .promo { background:var(--text); color:#fff; font-size:12px; text-align:center; padding:8px 12px; }
+    header { position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; z-index:10; }
+    .brand { font-weight:800; letter-spacing:0.06em; }
+    .container { max-width:520px; margin:0 auto; padding:16px; }
+    .hero { background:linear-gradient(135deg,#111827,#1f2937); color:#fff; border-radius:16px; padding:20px; margin-bottom:16px; }
+    .hero h1 { margin:0 0 8px; font-size:22px; }
+    .hero p { margin:0 0 14px; color:#d1d5db; font-size:14px; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:600; font-size:14px; border:0; cursor:pointer; }
+    .pills { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px; }
+    .pill { white-space:nowrap; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; padding:8px 12px; border-radius:999px; font-size:13px; font-weight:500; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .price { font-weight:700; margin-top:6px; }
+    .strike { color:var(--muted); text-decoration:line-through; font-size:12px; margin-left:4px; }
+    .wa-fab { position:fixed; right:16px; bottom:16px; background:#16a34a; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+  </style>
+</head>
+<body>
+  <div class="promo">First Order 50% OFF · Free Shipping RM50+ · Code: JIMAT3</div>
+  <header>
+    <span class="brand">CLICKY</span>
+    <button id="installBtn" class="btn" hidden>Install App</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Faster Mobile Ordering</h1>
+      <p>Clean home-screen app experience with one-tap categories and fewer pop-ups.</p>
+      <a class="btn" href="https://clicky.com.my/?lang=en">Shop Now</a>
+    </section>
+    <nav class="pills" aria-label="Quick categories">
+      <a class="pill" href="https://clicky.com.my/collections/new-arrival">New Arrivals</a>
+      <a class="pill" href="https://clicky.com.my/collections/best-seller">Best Sellers</a>
+      <a class="pill" href="https://clicky.com.my/collections/disposable-pod">Disposable Pods</a>
+      <a class="pill" href="https://clicky.com.my/collections/pod-device">Pod Devices</a>
+    </nav>
+    <section class="grid">
+      <article class="card"><div>Sarsi Pod (Refill)</div><div class="price">RM28 <span class="strike">RM40</span></div></article>
+      <article class="card"><div>Dirty Matcha Pod</div><div class="price">RM28 <span class="strike">RM40</span></div></article>
+    </section>
+  </main>
+  <a class="wa-fab" href="https://wa.me/60189726495">WhatsApp Help</a>
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+  </script>
+</body>
+</html>
