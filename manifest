@@ -1,0 +1,11 @@
+{
+  "name": "Clicky Vape Malaysia",
+  "short_name": "Clicky",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "icons": []
+}
